@@ -33,7 +33,7 @@
   --color-info-content: #FFFCFB;
   --color-success: #4A6F57;
   --color-success-content: #FFFCFB;
-  --color-warning: #8A6516;
+  --color-warning: #7A5812;
   --color-warning-content: #FFFCFB;
   --color-error: #9B3B47;
   --color-error-content: #FFFCFB;
@@ -53,6 +53,8 @@
   --color-blush-soft: #FBF2F1;
   --color-rose: #B76E79;
   --color-rose-deep: #8E5A64;
+  /* Rose is 3.9:1 on plum, so text over the dark sections uses this lighter tint (6.9:1). */
+  --color-rose-on-dark: #D9A3AB;
   --color-plum: #3B1F2B;
   --color-plum-soft: #5A3A47;
   --color-line: #EBD8D6;

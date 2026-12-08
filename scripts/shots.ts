@@ -33,10 +33,6 @@ async function prep(page: Page, scroll = true) {
   await page.waitForTimeout(600)
 }
 const shot = async (page: Page, name: string, full = false) => { await page.screenshot({ path: path.join(OUT, `${name}.png`), fullPage: full }); console.log("  ✓", name) }
-const scrollTo = async (page: Page, selector: string, offset = 100) => {
-  await page.locator(selector).first().evaluate((el, o) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - o), offset)
-  await page.waitForTimeout(600)
-}
 
 /** Walks the booking flow to a named step so each screenshot shows the step it is named after. */
 type Step = "package" | "date" | "time" | "where" | "details" | "deposit"

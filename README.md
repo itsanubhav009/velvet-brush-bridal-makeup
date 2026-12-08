@@ -44,7 +44,7 @@ Walkthrough video (mobile): [`screenshots/walkthrough.webm`](screenshots/walkthr
 - **UI kit:** daisyUI 5 on Tailwind CSS v4, with a custom "velvet" theme (blush, rose and plum; pill radii)
 - **Type:** Playfair Display and DM Sans via `next/font`
 - **Motion:** CSS scroll-driven reveals (`animation-timeline: view()`), which degrade to visible content where unsupported; Motion for the gallery lightbox and step transitions
-- **Carousel:** Embla
+
 - **Validation:** zod, shared by the booking form and the API route
 - **Adapters:** Stripe Checkout (REST, no SDK), Resend, a booking webhook, and the Instagram Graph API
 - **Testing and hosting:** Playwright, ESLint, Vercel

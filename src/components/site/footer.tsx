@@ -12,13 +12,13 @@ export function SiteFooter() {
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-blush/75">Bridal and event makeup in {studio.area}, travelling across Sydney, the Hunter Valley and the South Coast.</p>
         </div>
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-rose">Services</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-on-dark">Services</h2>
           <ul className="mt-3">
             {packages.map((p) => <li key={p.slug}><Link href={`/services#${p.slug}`} className="inline-flex min-h-11 items-center hover:underline">{p.name}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-rose">Studio</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-on-dark">Studio</h2>
           <ul className="mt-3">
             {[...nav, { href: "/book", label: "Book a date" }, { href: "/admin", label: "Studio admin" }].map((n) => (
               <li key={n.href}><Link href={n.href} className="inline-flex min-h-11 items-center hover:underline">{n.label}</Link></li>
@@ -26,7 +26,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-rose">Contact</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-on-dark">Contact</h2>
           <ul className="mt-3">
             <li><a href={studio.phoneHref} className="vb-num inline-flex min-h-11 items-center hover:underline">{studio.phoneDisplay}</a></li>
             <li><a href={`mailto:${studio.email}`} className="inline-flex min-h-11 items-center hover:underline">{studio.email}</a></li>

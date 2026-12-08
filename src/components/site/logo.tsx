@@ -16,7 +16,7 @@ export function Wordmark({ light = false, size = 36 }: { light?: boolean; size?:
       <Mark size={size} />
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[21px] tracking-[-0.01em] ${light ? "text-blush" : "text-plum"}`}>Velvet Brush</span>
-        <span className={`mt-1.5 text-[9.5px] font-semibold uppercase tracking-[0.3em] ${light ? "text-rose" : "text-rose-deep"}`}>Bridal makeup</span>
+        <span className={`mt-1.5 text-[9.5px] font-semibold uppercase tracking-[0.3em] ${light ? "text-rose-on-dark" : "text-rose-deep"}`}>Bridal makeup</span>
       </span>
     </span>
   )

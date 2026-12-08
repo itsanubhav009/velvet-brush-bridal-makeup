@@ -118,7 +118,7 @@ export default function Home() {
       <section aria-labelledby="travel-h" className="bg-plum text-blush">
         <div className="vb-container grid gap-10 py-16 md:grid-cols-[1fr_1.4fr] md:py-20">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose">On location</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-on-dark">On location</p>
             <h2 id="travel-h" className="mt-4 text-[34px] leading-tight md:text-5xl">We come to you.</h2>
             <p className="mt-5 max-w-md leading-relaxed text-blush/80">Travel is a flat fee by distance from the studio, shown before you pay. No hourly charges, no surprises on the invoice.</p>
           </Reveal>
