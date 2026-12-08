@@ -27,7 +27,7 @@ export default function Home() {
           <div>
             <p className="vb-eyebrow">{studio.tagline}</p>
             <h1 className="mt-5 text-[46px] leading-[1.02] md:text-[76px]">
-              Makeup that still looks like <em className="font-normal italic text-rose">you</em>.
+              Makeup that still looks like <em className="vb-em text-rose">you</em>.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-plum-soft md:text-xl">
               Bridal and event makeup from a Surry Hills studio, travelling across Sydney and beyond. Long-wear skin, lashes that suit your eyes, and a morning that runs on time.

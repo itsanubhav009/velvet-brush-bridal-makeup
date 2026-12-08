@@ -5,7 +5,10 @@ import { SiteHeader } from "@/components/site/header"
 import { siteUrl } from "@/lib/site"
 import "./globals.css"
 
-const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], style: ["normal", "italic"], display: "swap" })
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], display: "swap" })
+// The italic face is only used for a few accent words, so it is kept off the critical path:
+// the roman face paints first and the italic swaps in when it arrives.
+const playfairItalic = Playfair_Display({ variable: "--font-playfair-italic", subsets: ["latin"], style: ["italic"], display: "swap", preload: false })
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"], display: "swap" })
 
 const title = "Velvet Brush · Bridal makeup in Sydney"
@@ -28,7 +31,7 @@ export const viewport: Viewport = { themeColor: "#F6E3E1" }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" data-theme="velvet" className={`${playfair.variable} ${dmSans.variable} antialiased`}>
+    <html lang="en-AU" data-theme="velvet" className={`${playfair.variable} ${playfairItalic.variable} ${dmSans.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-plum focus:px-5 focus:py-3 focus:text-blush">Skip to content</a>
         <SiteHeader />
