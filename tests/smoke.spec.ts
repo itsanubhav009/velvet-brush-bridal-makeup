@@ -1,0 +1,137 @@
+import { expect, test } from "@playwright/test"
+import { fillBooking } from "./helpers"
+
+test("home: noindex, honest widgets, sample-content footer", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("looks like")
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/)
+  await expect(page.getByTestId("reviews-widget")).toContainText("Not connected")
+  await expect(page.getByTestId("instagram-note")).toContainText("Not connected")
+  await expect(page.getByText("Velvet Brush is a Boolean Works product")).toBeVisible()
+  await expect(page.getByText("Business details shown are sample content.")).toBeVisible()
+})
+
+test("looks: tag filter and lightbox with keyboard paging", async ({ page }) => {
+  await page.goto("/looks")
+  await expect(page.getByTestId("look-count")).toContainText("18 posts")
+  await page.getByTestId("tag-filter").filter({ hasText: "Bridal" }).first().click()
+  await expect(page.getByTestId("look-count")).toContainText("tagged")
+  const shown = await page.getByTestId("look-tile").count()
+  expect(shown).toBeGreaterThan(0)
+  expect(shown).toBeLessThan(18)
+  await page.getByTestId("look-tile").first().click()
+  const dialog = page.getByTestId("look-dialog")
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText("via Pexels")
+  const first = await dialog.locator("p.text-lg").textContent()
+  await page.keyboard.press("ArrowRight")
+  await expect(dialog.locator("p.text-lg")).not.toHaveText(first!)
+  await page.keyboard.press("Escape")
+  await expect(dialog).toBeHidden()
+})
+
+test("services: prices, add-ons and travel zones are published", async ({ page }) => {
+  await page.goto("/services")
+  await expect(page.getByRole("heading", { name: "Bridal day" })).toBeVisible()
+  await expect(page.getByText("$480").first()).toBeVisible()
+  await expect(page.getByText("Hair styling")).toBeVisible()
+  await expect(page.getByText("North Shore & Northern Beaches").first()).toBeVisible()
+  await page.getByRole("link", { name: "Book bridal trial" }).click()
+  await expect(page).toHaveURL(/\/book\?package=bridal-trial/)
+  await expect(page.getByTestId("booking-summary")).toContainText("Bridal trial")
+})
+
+test("booking: quote updates with people, travel and add-ons", async ({ page }) => {
+  await page.goto("/book?package=bridal-day")
+  await expect(page.getByTestId("quote-total")).toHaveText("$480")
+  await expect(page.getByTestId("quote-deposit")).toHaveText("$140")
+  await page.getByTestId("next").click()
+  await page.getByTestId("day-available").first().click()
+  await page.getByTestId("next").click()
+  await page.getByTestId("time").first().click()
+  await page.getByRole("button", { name: "More people" }).click()
+  await expect(page.getByTestId("quote-total")).toHaveText("$620")
+  await page.getByTestId("next").click()
+  await page.locator('[data-testid="zone-option"][data-zone="east"]').click()
+  await expect(page.getByTestId("quote-total")).toHaveText("$730")
+  await page.getByTestId("venue").fill("Bondi, private residence")
+  await page.getByTestId("next").click()
+  await page.getByTestId("addon").first().check()
+  // Premium lashes are per person, so two people add $70.
+  await expect(page.getByTestId("quote-total")).toHaveText("$800")
+  await expect(page.getByTestId("quote-deposit")).toHaveText("$240")
+})
+
+test("booking: blocked dates can't be chosen and the studio is shut on Sundays", async ({ page }) => {
+  await page.goto("/book")
+  await page.getByTestId("next").click()
+  const booked = page.getByTestId("day-booked")
+  if (await booked.count()) await expect(booked.first()).toBeDisabled()
+  const closed = page.getByTestId("day-closed")
+  if (await closed.count()) await expect(closed.first()).toBeDisabled()
+  await expect(page.getByTestId("next")).toBeDisabled()
+  await page.getByTestId("day-available").first().click()
+  await expect(page.getByTestId("next")).toBeEnabled()
+})
+
+test("booking: deposit step confirms and offers a pre-filled WhatsApp message", async ({ page }) => {
+  const { date } = await fillBooking(page, { pkg: "party-makeup", zone: "inner" })
+  await expect(page.getByTestId("pay-deposit")).toContainText("Pay $100 deposit")
+  await page.getByTestId("pay-deposit").click()
+  await expect(page.getByTestId("booking-confirmed")).toContainText("Your date is held")
+  const link = page.getByTestId("whatsapp-link")
+  const href = await link.getAttribute("href")
+  expect(href).toContain("https://wa.me/61491570156?text=")
+  const text = decodeURIComponent(href!.split("text=")[1])
+  expect(text).toContain("Party & events")
+  expect(text).toContain("Ava Lindgren")
+  expect(text).toMatch(/Reference: VB-[A-Z0-9]{6}/)
+  await page.goto("/admin")
+  await expect(page.getByTestId("booking-list")).toContainText("Ava Lindgren")
+  expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+})
+
+test("admin: deposit status updates and blocked dates leave the public calendar", async ({ page }) => {
+  await page.goto("/admin")
+  const row = page.getByTestId("booking-row").filter({ hasText: "Sophie Nguyen" })
+  await expect(row.getByTestId("deposit-pill")).toHaveText("Deposit due")
+  await row.click()
+  await page.locator('[data-testid="deposit-option"][data-value="paid"]').click()
+  await page.getByTestId("save-booking").click()
+  await expect(row.getByTestId("deposit-pill")).toHaveText("Deposit paid")
+
+  await page.getByTestId("tab-calendar").click()
+  const free = page.getByTestId("free-day").first()
+  const date = await free.getAttribute("data-date")
+  await free.click()
+  await expect(page.locator(`[data-testid="blocked-day"][data-date="${date}"]`)).toBeVisible()
+  await page.goto("/book")
+  await page.getByTestId("next").click()
+  await expect(page.locator(`[data-date="${date}"]`)).toBeDisabled()
+})
+
+test("API: prices are recalculated server-side and bad input is rejected", async ({ request }) => {
+  const base = { ref: "VB-ABCDEF", packageSlug: "bridal-day", date: "2027-06-12", time: "07:00", people: 1, zoneId: "studio", addons: [], name: "Test Person", email: "t@example.com", phone: "0491 570 999" }
+  const ok = await request.post("/api/checkout", { data: base })
+  expect(await ok.json()).toMatchObject({ mode: "demo", deposit: 140, total: 480 })
+  // A tampered client can't lower the deposit: the server prices from the options alone.
+  const tampered = await request.post("/api/checkout", { data: { ...base, total: 1, deposit: 1 } })
+  expect(await tampered.json()).toMatchObject({ deposit: 140, total: 480 })
+  const bad = await request.post("/api/checkout", { data: { ...base, packageSlug: "not-a-package" } })
+  expect(bad.status()).toBe(422)
+  const honeypot = await request.post("/api/checkout", { data: { ...base, website: "bot" } })
+  expect(honeypot.status()).toBe(422)
+})
+
+test("instagram adapter falls back to seed looks without a token", async ({ request }) => {
+  const res = await request.get("/api/instagram")
+  const json = await res.json()
+  expect(json.mode).toBe("demo")
+  expect(json.posts.length).toBeGreaterThan(10)
+})
+
+test("unknown pages 404", async ({ page }) => {
+  const res = await page.goto("/not-a-page")
+  expect(res?.status()).toBe(404)
+  await expect(page.getByText("That page has moved on.")).toBeVisible()
+})

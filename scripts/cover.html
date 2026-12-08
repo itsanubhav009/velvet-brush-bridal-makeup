@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Velvet Brush cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  :root { --blush: #F6E3E1; --blush-soft: #FBF2F1; --rose: #B76E79; --rose-deep: #8E5A64; --plum: #3B1F2B; --plum-soft: #5A3A47; --cream: #FFFCFB; --line: #EBD8D6; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--cream); color: var(--plum); font-family: "DM Sans", sans-serif; overflow: hidden; position: relative; }
+  .wash { position: absolute; inset: 0; background: radial-gradient(900px 520px at 12% 0%, #FDEDEB 0%, transparent 62%), radial-gradient(760px 460px at 92% 16%, #F6E3E1 0%, transparent 58%); }
+  .serif { font-family: "Playfair Display", serif; font-weight: 400; letter-spacing: -0.015em; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rose-deep); }
+  .browser { position: absolute; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(59,31,43,.05), 0 40px 90px -40px rgba(59,31,43,.4); }
+  .browser .bar { height: 32px; background: var(--blush-soft); display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: #E3C9C7; display: block; }
+  .browser .bar span { margin-left: 12px; font-size: 11px; color: var(--plum-soft); }
+  .browser img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 10px; border-radius: 46px; background: var(--plum); box-shadow: 0 50px 100px -40px rgba(59,31,43,.6); container-type: inline-size; }
+  .phone .scr { border-radius: 37px; overflow: hidden; background: var(--cream); }
+  .phone .status { height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 8cqw 0 9cqw; font: 600 4cqw "DM Sans"; background: var(--cream); }
+  .phone img { display: block; width: 100%; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 18px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
+  .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); display: block; }
+  .mark { display: flex; align-items: center; gap: 12px; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 42, light = false) => `<div class="mark">
+  <svg width="${s}" height="${s}" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="${light ? "#F6E3E1" : "#3B1F2B"}"/><path d="M11 27c0-7.5 4-14 9-14 3.2 0 5 2.4 5 5.6 0 5.2-4.4 9.4-9.6 9.4H11z" fill="${light ? "#3B1F2B" : "#F6E3E1"}" opacity=".9"/><path d="M22.5 13.5c3.4.6 6.5 3.9 6.5 8.2 0 4-2.6 6.3-5.6 6.3" fill="none" stroke="#B76E79" stroke-width="2.2" stroke-linecap="round"/><circle cx="28.5" cy="12.5" r="2" fill="#B76E79"/></svg>
+  <div><div class="serif" style="font-size:${s * 0.56}px;color:${light ? "#F6E3E1" : "#3B1F2B"};line-height:1">Velvet Brush</div><div style="font-size:${s * 0.23}px;letter-spacing:.3em;font-weight:600;color:${light ? "#F6E3E1" : "#8E5A64"};margin-top:5px;opacity:${light ? .8 : 1}">BRIDAL MAKEUP</div></div></div>`
+const browser = (img, style, h, url = "velvet-brush-bridal-makeup.vercel.app") => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div class="wash" style="height:400px;bottom:auto"></div>
+  <div style="position:absolute;left:96px;top:70px;right:96px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(38)}<p class="eyebrow">${code} · booleanworks.com</p></div>
+    <h1 class="serif" style="font-size:60px;line-height:1.04;margin-top:34px;max-width:1300px">${title}</h1>
+    <p style="font-size:21px;line-height:1.45;margin-top:14px;color:var(--plum-soft);max-width:1180px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `<div class="wash"></div>
+  <div style="position:absolute;left:84px;top:86px;width:500px">
+    ${mark(48)}
+    <p class="eyebrow" style="margin-top:62px">Bridal makeup booking site</p>
+    <h1 class="serif" style="font-size:74px;line-height:1.02;margin-top:20px">Makeup that still looks like <em style="color:var(--rose)">you</em>.</h1>
+    <p style="font-size:21px;line-height:1.55;margin-top:26px;color:var(--plum-soft)">A soft-luxe site for bridal makeup artists: an Instagram-style gallery, a calendar that shows what's free, travel fees by distance, and a deposit taken online.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px">
+      <span class="pill"><b></b>Looks gallery</span><span class="pill"><b></b>Date &amp; time picker</span><span class="pill"><b></b>Stripe deposit</span><span class="pill"><b></b>Studio diary</span>
+    </div>
+  </div>
+  ${browser("desktop-home", "left:640px;top:86px;width:878px", 540)}
+  ${browser("desktop-booking-deposit", "left:760px;top:664px;width:758px", 452)}
+  ${phone("mobile-booking-confirmed", "left:556px;top:548px;width:258px", 520)}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `<div class="wash"></div>
+  <div style="position:absolute;left:56px;top:${og ? 58 : 74}px;width:${og ? 430 : 470}px">
+    ${mark(og ? 38 : 42)}
+    <p class="eyebrow" style="margin-top:${og ? 42 : 56}px;font-size:12px">Bridal makeup booking site</p>
+    <h1 class="serif" style="font-size:${og ? 52 : 58}px;line-height:1.03;margin-top:16px">Makeup that still looks like <em style="color:var(--rose)">you</em>.</h1>
+    <p style="font-size:${og ? 17 : 18}px;line-height:1.5;margin-top:18px;color:var(--plum-soft)">Looks gallery, a calendar that shows what's free, travel fees and an online deposit.</p>
+  </div>
+  ${browser("desktop-looks", `left:${og ? 500 : 540}px;top:${og ? 62 : 76}px;width:${og ? 660 : 710}px`, og ? 400 : 460)}
+  ${phone("mobile-booking-date", `left:${og ? 970 : 1040}px;top:${og ? 252 : 300}px;width:${og ? 190 : 208}px`, og ? 330 : 400)}`
+} else if (mode === "dribbble") {
+  html = `<div style="position:absolute;inset:0;background:var(--plum)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(900px 600px at 82% 8%, rgba(183,110,121,.3), transparent)"></div>
+  ${browser("desktop-looks", "left:70px;top:84px;width:940px", 580)}
+  ${browser("desktop-admin-calendar", "left:190px;top:640px;width:870px", 492)}
+  ${phone("mobile-booking-where", "left:1110px;top:84px;width:390px", 700)}
+  <div style="position:absolute;left:1110px;top:946px">${mark(46, true)}</div>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div style="position:absolute;left:0;right:0;bottom:0;height:620px;background:var(--blush-soft)"></div>
+  ${browser(q.get("shot"), "left:96px;top:330px;width:1408px", 830)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div style="position:absolute;left:0;right:0;bottom:0;height:620px;background:var(--blush-soft)"></div>
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 460}px;top:${i === 1 ? 320 : 360}px;width:380px`, 760)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>

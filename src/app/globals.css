@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+/*
+ * Velvet Brush design system: soft luxe.
+ * Blush, rose and plum; Playfair Display for display, DM Sans for text.
+ * Pill buttons, soft gradients, generous radii.
+ */
+@plugin "daisyui/theme" {
+  name: "velvet";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #FFFCFB;
+  --color-base-200: #FBF2F1;
+  --color-base-300: #F6E3E1;
+  --color-base-content: #3B1F2B;
+
+  --color-primary: #B76E79;
+  --color-primary-content: #FFFCFB;
+  --color-secondary: #3B1F2B;
+  --color-secondary-content: #F6E3E1;
+  --color-accent: #8E5A64;
+  --color-accent-content: #FFFCFB;
+  --color-neutral: #3B1F2B;
+  --color-neutral-content: #F6E3E1;
+
+  --color-info: #4E6E7E;
+  --color-info-content: #FFFCFB;
+  --color-success: #4A6F57;
+  --color-success-content: #FFFCFB;
+  --color-warning: #8A6516;
+  --color-warning-content: #FFFCFB;
+  --color-error: #9B3B47;
+  --color-error-content: #FFFCFB;
+
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 1.5rem;
+  --size-selector: 0.28rem;
+  --size-field: 0.28rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --color-blush: #F6E3E1;
+  --color-blush-soft: #FBF2F1;
+  --color-rose: #B76E79;
+  --color-rose-deep: #8E5A64;
+  --color-plum: #3B1F2B;
+  --color-plum-soft: #5A3A47;
+  --color-line: #EBD8D6;
+  --color-cream: #FFFCFB;
+
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 92px; }
+  body { font-family: var(--font-sans); background: var(--color-base-100); color: var(--color-plum); }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+  ::selection { background: var(--color-blush); color: var(--color-plum); }
+  :focus-visible { outline: 2px solid var(--color-rose); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .vb-container { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .vb-container { padding-inline: 40px; } }
+  .vb-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-rose-deep); }
+  .vb-num { font-variant-numeric: tabular-nums; }
+  /* Soft luxe gradient wash used behind hero and section breaks. */
+  .vb-wash { background: radial-gradient(900px 480px at 15% 0%, #FDEDEB 0%, transparent 60%), radial-gradient(700px 420px at 95% 20%, #F6E3E1 0%, transparent 55%); }
+  .vb-ring { box-shadow: 0 1px 2px rgba(59,31,43,.04), 0 12px 40px -18px rgba(59,31,43,.22); }
+  .vb-card { background: var(--color-cream); border: 1px solid var(--color-line); border-radius: 1.5rem; }
+
+  /* Scroll-driven reveal. Content is visible by default and only animates where the
+     browser supports view() timelines, so it can never be stuck invisible. */
+  .vb-reveal { animation: vb-rise linear both; animation-timeline: view(); animation-range: entry 10% cover 28%; animation-delay: var(--vb-reveal-delay, 0s); }
+  @supports not (animation-timeline: view()) { .vb-reveal { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .vb-reveal { animation: none !important; } }
+}
+
+@keyframes vb-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
