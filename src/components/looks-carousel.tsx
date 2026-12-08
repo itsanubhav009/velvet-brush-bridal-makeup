@@ -46,13 +46,13 @@ export function LooksCarousel() {
         <button type="button" className="btn btn-circle btn-outline border-rose/40 text-plum" aria-label="Next looks" disabled={!can.next} onClick={() => scrollBy(1)}><Arrow dir="next" /></button>
       </div>
       <ul ref={ref} className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-2 [scrollbar-width:none] md:-mx-2 md:px-2 [&::-webkit-scrollbar]:hidden" aria-label="Recent looks">
-        {looks.slice(0, 8).map((l, i) => {
+        {looks.slice(0, 8).map((l) => {
           const p = photo(l.photoKey)
           return (
             <li key={l.id} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
               <Link href={`/looks#${l.id}`} className="group block">
                 <div className="relative aspect-4/5 overflow-hidden rounded-[1.5rem] bg-blush">
-                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 78vw" quality={72} loading={i < 3 ? "eager" : "lazy"}
+                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 78vw" quality={72} loading="lazy"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-105" />
                 </div>
                 <p className="mt-4 line-clamp-2 leading-relaxed text-plum-soft">{l.caption}</p>
