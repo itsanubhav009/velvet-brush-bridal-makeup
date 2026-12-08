@@ -164,7 +164,7 @@ export function BookingFlow() {
                       <button key={p.slug} type="button" onClick={() => choosePackage(p.slug)} data-testid="package-option" data-slug={p.slug}
                         className={`vb-card flex gap-4 p-4 text-left transition-colors hover:border-rose ${p.slug === packageSlug ? "border-rose ring-1 ring-rose" : ""}`}>
                         <span className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-blush">
-                          <Image src={photo(p.photo).src} alt="" fill sizes="80px" quality={55} className="object-cover" />
+                          <Image src={photo(p.photo).src} alt="" fill sizes="80px" quality={70} className="object-cover" />
                         </span>
                         <span className="min-w-0">
                           <span className="block font-display text-xl">{p.name}</span>

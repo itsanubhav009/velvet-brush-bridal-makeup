@@ -47,10 +47,10 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] vb-ring">
-              <Image src={hero.src} alt={hero.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 540px, 100vw" quality={74} className="object-cover" />
+              <Image src={hero.src} alt={hero.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 540px, 100vw" quality={80} className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-6 hidden size-40 overflow-hidden rounded-[1.5rem] border-4 border-cream md:block">
-              <Image src={detail.src} alt="" fill sizes="160px" quality={65} className="object-cover" />
+              <Image src={detail.src} alt="" fill sizes="160px" quality={70} className="object-cover" />
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function Home() {
               <Reveal key={p.slug} delay={i * 0.06}>
                 <article className="vb-card flex h-full flex-col overflow-hidden">
                   <div className="relative aspect-4/3 bg-blush">
-                    <Image src={photo(p.photo).src} alt="" fill sizes="(min-width: 1024px) 290px, (min-width: 768px) 46vw, 100vw" quality={66} className="object-cover" />
+                    <Image src={photo(p.photo).src} alt="" fill sizes="(min-width: 1024px) 290px, (min-width: 768px) 46vw, 100vw" quality={70} className="object-cover" />
                     {p.popular && <span className="absolute left-4 top-4 rounded-full bg-plum px-3 py-1 text-xs font-semibold text-blush">Most booked</span>}
                   </div>
                   <div className="flex flex-1 flex-col p-6">

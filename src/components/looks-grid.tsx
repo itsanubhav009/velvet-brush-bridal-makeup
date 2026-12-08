@@ -70,7 +70,7 @@ export function LooksGrid() {
               <button type="button" onClick={() => setOpen(l.id)} data-testid="look-tile"
                 className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose"
                 aria-label={`Open post: ${l.caption.slice(0, 60)}…`}>
-                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 33vw, 50vw" quality={62} loading={i < 4 ? "eager" : "lazy"}
+                <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 33vw, 50vw" quality={70} loading={i < 4 ? "eager" : "lazy"}
                   className="object-cover transition-transform duration-500 ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-[1.04]" />
                 <span className="pointer-events-none absolute inset-0 hidden items-center justify-center gap-5 bg-plum/55 text-sm font-semibold text-cream opacity-0 transition-opacity group-hover:opacity-100 md:flex">
                   <Stat icon="heart" n={l.likes} /><Stat icon="comment" n={l.comments} />

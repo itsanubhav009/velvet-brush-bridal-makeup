@@ -52,7 +52,7 @@ export function LooksCarousel() {
             <li key={l.id} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
               <Link href={`/looks#${l.id}`} className="group block">
                 <div className="relative aspect-4/5 overflow-hidden rounded-[1.5rem] bg-blush">
-                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 78vw" quality={72} loading="lazy"
+                  <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 78vw" quality={70} loading="lazy"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-105" />
                 </div>
                 <p className="mt-4 line-clamp-2 leading-relaxed text-plum-soft">{l.caption}</p>

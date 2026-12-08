@@ -19,7 +19,7 @@ export function Summary({ state, quote, sticky = true }: {
   return (
     <aside className={`vb-card overflow-hidden ${sticky ? "lg:sticky lg:top-28" : ""}`} aria-label="Your booking" data-testid="booking-summary">
       <div className="relative aspect-video bg-blush">
-        <Image src={photo(pkg.photo).src} alt="" fill sizes="380px" quality={62} className="object-cover" />
+        <Image src={photo(pkg.photo).src} alt="" fill sizes="380px" quality={70} className="object-cover" />
       </div>
       <div className="p-6">
         <h2 className="font-display text-2xl">{pkg.name}</h2>

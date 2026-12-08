@@ -26,7 +26,7 @@ export default function ServicesPage() {
             <section id={p.slug} aria-labelledby={`${p.slug}-h`} className="scroll-mt-28">
               <div className={`grid items-center gap-8 md:gap-14 lg:grid-cols-2 ${i % 2 ? "lg:[&>figure]:order-2" : ""}`}>
                 <figure className="relative aspect-4/3 overflow-hidden rounded-[2rem] bg-blush vb-ring">
-                  <Image src={photo(p.photo).src} alt={photo(p.photo).alt} fill sizes="(min-width: 1024px) 560px, 100vw" quality={72} className="object-cover" />
+                  <Image src={photo(p.photo).src} alt={photo(p.photo).alt} fill sizes="(min-width: 1024px) 560px, 100vw" quality={70} className="object-cover" />
                 </figure>
                 <div>
                   <p className="vb-eyebrow capitalize">{p.kind === "group" ? "Bridal party" : p.kind}</p>
