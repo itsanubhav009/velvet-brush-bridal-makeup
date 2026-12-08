@@ -317,5 +317,16 @@
   "credit": "Freestockpro",
   "url": "https://www.pexels.com/photo/12955613/",
   "kind": "kit"
+ },
+ {
+  "id": "37710473",
+  "key": "hero-bride",
+  "src": "/looks/hero-bride.jpg",
+  "width": 1000,
+  "height": 1250,
+  "alt": "A bride in a robe having makeup applied by natural window light",
+  "credit": "rebornfilmes",
+  "url": "https://www.pexels.com/photo/37710473/",
+  "kind": "look"
  }
 ]

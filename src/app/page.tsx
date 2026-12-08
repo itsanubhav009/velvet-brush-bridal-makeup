@@ -10,7 +10,7 @@ import { photo } from "@/lib/photos"
 import { studio } from "@/lib/site"
 import { zones } from "@/lib/travel"
 
-const hero = photo("bride-getting-ready")
+const hero = photo("hero-bride")
 const detail = photo("brushes-dried-flowers")
 
 const steps = [
@@ -47,7 +47,7 @@ export default function Home() {
           </div>
           <div className="relative">
             <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] vb-ring">
-              <Image src={hero.src} alt={hero.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 540px, 100vw" quality={80} className="object-cover" />
+              <Image src={hero.src} alt={hero.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 540px, 100vw" quality={70} className="object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-6 hidden size-40 overflow-hidden rounded-[1.5rem] border-4 border-cream md:block">
               <Image src={detail.src} alt="" fill sizes="160px" quality={70} className="object-cover" />
