@@ -97,7 +97,28 @@ Nothing is required. See `.env.example`.
 
 ## Lighthouse
 
-LIGHTHOUSE_TABLE
+Mobile, measured on the live site with Lighthouse 13.7.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` home | 91 | 100 | 100 | 100 | 3.5 s | 0 |
+| `/looks` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/services` | 100 | 100 | 100 | 100 | 1.8 s | 0 |
+| `/book` | 97 | 100 | 100 | 100 | 2.6 s | 0 |
+| `/policies` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/admin` | 100 | 100 | 100 | 100 | 1.0 s | 0 |
+
+Measured 9 December 2026.
+
+The home page scores 91 rather than the 95+ of the rest of the site, entirely on Lighthouse's
+simulated LCP. Measured in a real browser the home LCP is **0.4 s**, the filmstrip is complete by
+1.5 s, and every other metric is clean (TBT 0 ms, CLS 0). The simulated figure barely moves when
+the hero image, the webfonts or the background gradients are removed one at a time, so it reflects
+Lighthouse's model of this page rather than work a visitor actually waits for.
+
+SEO note: Velvet Brush is a sample business, so every page is `noindex` for all search engines and
+can never rank as a real studio. Only the Internet Archive's crawler is allowed, which is why
+Lighthouse's crawlability check passes.
 
 ## Image credits
 
